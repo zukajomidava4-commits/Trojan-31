@@ -1,0 +1,298 @@
+// ─── Tokens (home.scss-ის იგივე) ──────────────────────
+$ink:        #0a0a0a;
+$ink-soft:   #1c1c1c;
+$ink-mute:   #2e2e2e;
+$silver:     #e8e4dc;
+$muted:      #888882;
+$accent:     #c8a96e;
+$accent-lt:  #e2c99a;
+$accent-bg:  rgba(200, 169, 110, 0.12);
+$white:      #ffffff;
+$off-white:  #f7f5f1;
+$border:     rgba(255, 255, 255, 0.1);
+$border-lt:  #e2ddd6;
+$shadow:     0 8px 24px rgba(0, 0, 0, 0.35);
+$r:          8px;
+
+// ─── Header ───────────────────────────────────────────
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: $ink;
+  border-bottom: 1px solid $border;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 0 72px;
+    height: 68px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+}
+
+// ─── Logo ─────────────────────────────────────────────
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+
+  &:hover { opacity: 0.85; }
+}
+
+.header__logo-icon {
+  width: 36px;
+  height: 36px;
+  background: $accent;
+  border-radius: $r;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg { stroke: $ink; }
+}
+
+.header__logo-text {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  color: $white;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+// ─── Nav ──────────────────────────────────────────────
+.header__nav { flex-shrink: 0; }
+
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header__nav-item { position: relative; }
+
+.header__nav-link {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: $r;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: $white;
+  }
+
+  // Home active — accent pill
+  &--active {
+    background: $accent-bg;
+    color: $accent;
+    font-weight: 600;
+    border: 1px solid rgba(200, 169, 110, 0.25);
+
+    &:hover {
+      background: rgba(200, 169, 110, 0.18);
+      color: $accent-lt;
+    }
+  }
+
+  // Categories — accent when open
+  &--categories:hover,
+  &--open {
+    background: $accent-bg;
+    color: $accent !important;
+    border: 1px solid rgba(200, 169, 110, 0.25);
+  }
+}
+
+.header__chevron {
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+
+  &--up { transform: rotate(180deg); }
+}
+
+// ─── Dropdown ─────────────────────────────────────────
+.header__dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  min-width: 230px;
+  background: $ink-soft;
+  border: 1px solid $border;
+  border-radius: 12px;
+  box-shadow: $shadow;
+  padding: 6px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  pointer-events: none;
+
+  // Arrow tip
+  &::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 20px;
+    width: 11px;
+    height: 11px;
+    background: $ink-soft;
+    border-left: 1px solid $border;
+    border-top: 1px solid $border;
+    transform: rotate(45deg);
+  }
+
+  &--open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+}
+
+.header__dropdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header__dropdown-item + .header__dropdown-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.header__dropdown-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  text-decoration: none;
+  transition: background 0.12s;
+
+  &:hover {
+    background: $accent-bg;
+
+    .header__dropdown-name { color: $accent; }
+    .header__dropdown-count {
+      background: $accent;
+      color: $ink;
+    }
+  }
+}
+
+.header__dropdown-name {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.12s;
+}
+
+.header__dropdown-count {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: $muted;
+  background: rgba(255, 255, 255, 0.07);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, color 0.12s;
+  flex-shrink: 0;
+}
+
+// ─── Search ───────────────────────────────────────────
+.header__search {
+  flex: 1;
+  max-width: 340px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header__search-icon {
+  position: absolute;
+  left: 14px;
+  color: $muted;
+  pointer-events: none;
+}
+
+.header__search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px 0 40px;
+  border: 1px solid $border;
+  border-radius: 999px;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: $white;
+  background: rgba(255, 255, 255, 0.05);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+
+  &::placeholder { color: $muted; }
+
+  &:focus {
+    border-color: rgba(200, 169, 110, 0.5);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 0 3px rgba(200, 169, 110, 0.1);
+  }
+}
+
+// ─── Sign In ──────────────────────────────────────────
+.header__signin {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 26px;
+  background: $accent;
+  color: $ink;
+  border: none;
+  border-radius: 999px;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+
+  &:hover {
+    background: $accent-lt;
+    transform: translateY(-1px);
+  }
+
+  &:active { transform: translateY(0); }
+}
+
+// ─── Responsive ───────────────────────────────────────
+@media (max-width: 1024px) {
+  .header__inner { padding: 0 40px; gap: 24px; }
+  .header__search { max-width: 240px; }
+}
+
+@media (max-width: 768px) {
+  .header__inner { padding: 0 20px; gap: 16px; }
+  .header__nav { display: none; }
+  .header__search { max-width: 100%; flex: 1; }
+}
